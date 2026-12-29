@@ -74,6 +74,24 @@
             .squad-grid > .card:hover, .squad-grid > .card:hover img { translate: none; scale: none; }
         }
     </style>
+    <!-- Header: search and Hala Madrid on the right, padded titles -->
+    <style>
+        .main-content > header {
+            display: flex !important;
+            flex-direction: row !important;
+            justify-content: flex-end !important;
+            align-items: center !important;
+            gap: 20px !important;
+            padding: 16px 0 !important;
+        }
+        .main-content > header .search { margin: 0 !important; }
+        #typing { display: inline-block; min-width: 10.5em; white-space: nowrap; }
+        .content-section h2 { padding: 14px 0 !important; }
+
+        @media (max-width: 767.98px) {
+            .main-content > header { flex-direction: column !important; align-items: flex-end !important; gap: 10px !important; }
+        }
+    </style>
 </head>
 <body class="block! m-0!">
 
