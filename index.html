@@ -74,12 +74,12 @@
             .squad-grid > .card:hover, .squad-grid > .card:hover img { translate: none; scale: none; }
         }
     </style>
-    <!-- Header: search and Hala Madrid on the right, padded titles -->
+    <!-- Header: search on the left, Hala Madrid on the right, padded titles -->
     <style>
         .main-content > header {
             display: flex !important;
             flex-direction: row !important;
-            justify-content: flex-end !important;
+            justify-content: space-between !important;
             align-items: center !important;
             gap: 20px !important;
             padding: 16px 0 !important;
@@ -89,8 +89,18 @@
         .content-section h2 { padding: 14px 0 !important; }
 
         @media (max-width: 767.98px) {
-            .main-content > header { flex-direction: column !important; align-items: flex-end !important; gap: 10px !important; }
+            .main-content > header { flex-direction: column !important; align-items: stretch !important; gap: 10px !important; }
+            #typing { text-align: right; }
         }
+    </style>
+    <!-- Dark / light theme -->
+    <style>
+        html.rm-dark, html.rm-dark body, html.rm-dark .main-content { background: #0b1220 !important; color: #e5e7eb !important; }
+        html.rm-dark .main-content :is(h2, h3, h4, p, strong, span, li, label, td, header > div) { color: #e5e7eb !important; }
+        html.rm-dark .main-content :is(.card, .countdown-box, table, th, td) { background: #16213a !important; }
+        html.rm-dark .main-content th { color: #d4af37 !important; }
+        html.rm-dark .main-content :is(input, select, button), html.rm-dark #playerModal { background: #16213a !important; color: #e5e7eb !important; border-color: #d4af37 !important; }
+        html.rm-dark #positionFilter button.active { background: #d4af37 !important; color: #0c1c2e !important; }
     </style>
 </head>
 <body class="block! m-0!">
@@ -646,5 +656,26 @@
     </script>
     <script src="features.js"></script>
     <script src="dashboard.js"></script>
+    <script>
+        (function () {
+            // Replace the button so older click handlers can't cancel this one
+            const old = document.getElementById("themeButton");
+            const button = old.cloneNode(true);
+            old.replaceWith(button);
+
+            function setTheme(dark) {
+                document.documentElement.classList.toggle("rm-dark", dark);
+                button.textContent = dark ? "☀️" : "🌙";
+                button.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+                try { localStorage.setItem("rm-dark", dark ? "1" : "0"); } catch {}
+            }
+
+            let dark = false;
+            try { dark = localStorage.getItem("rm-dark") === "1"; } catch {}
+            setTheme(dark);
+            button.addEventListener("click", () =>
+                setTheme(!document.documentElement.classList.contains("rm-dark")));
+        })();
+    </script>
 </body>
 </html>
