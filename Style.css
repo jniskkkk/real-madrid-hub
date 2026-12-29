@@ -1,0 +1,250 @@
+/* Real Madrid Fan Hub
+   Selectors are scoped to classes so they don't override Tailwind utilities. */
+:root {
+    --navy: #0c1c2e;
+    --gold: #d4af37;
+    --purple: #7c3aed;
+    --bg: #f5f6f8;
+    --surface: #ffffff;
+    --muted: #64748b;
+    --line: #e5e7eb;
+    --shadow: 0 2px 10px rgba(12, 28, 46, 0.07);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    background: var(--bg);
+    color: var(--navy);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+}
+
+/* Page */
+.main-content { padding: 28px max(20px, calc((100% - 1200px) / 2)); }
+.main-content > header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+.search { flex: 1; max-width: 420px; min-width: 200px; }
+.search input {
+    width: 100%;
+    padding: 11px 18px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    font: inherit;
+}
+.search input:focus { outline: 2px solid var(--gold); border-color: transparent; }
+
+.content-section h2 {
+    margin: 24px 0 18px;
+    padding-left: 12px;
+    border-left: 4px solid var(--gold);
+    font-size: 1.4rem;
+    line-height: 1.3;
+}
+
+/* Cards */
+.squad-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px 14px 18px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+.legend-card { border-top: 4px solid var(--gold); }
+.card img { width: 100%; border-radius: 10px; background: #e9ebef; }
+.card .trophy-img { height: 180px; object-fit: contain; }
+.card h3 { margin: 12px 0 2px; font-size: 1.1rem; }
+.card p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.badge {
+    margin-top: 10px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #fbf5e1;
+    color: #7a5c00;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* Tables */
+.records-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    font-size: 0.92rem;
+}
+.records-table th, .records-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+}
+.records-table th { background: var(--navy); color: var(--gold); }
+.records-table tbody tr:hover { background: #fbf8ee; }
+.total-row { background: #fbf5e1; }
+
+/* Anthem bar */
+.audio-bar {
+    position: fixed;
+    bottom: 0;
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 24px;
+    border-top: 3px solid var(--gold);
+    background: var(--navy);
+    color: #fff;
+}
+.audio-bar h4, .audio-bar p { margin: 0; }
+.audio-bar audio { width: min(420px, 100%); height: 38px; }
+
+/* Hover and click effects */
+.card, .nav-links a, button, .search input {
+    transition: translate 0.2s, scale 0.12s, box-shadow 0.2s, filter 0.2s,
+                border-color 0.2s, background-color 0.2s, color 0.2s;
+}
+.card { -webkit-tap-highlight-color: transparent; }
+.card[data-id] { cursor: pointer; }
+.card img { transition: filter 0.25s; }
+
+@media (hover: hover) {
+    .card:hover {
+        translate: 0 -6px;
+        border-color: var(--purple);
+        box-shadow: 0 14px 28px rgba(124, 58, 237, 0.35);
+    }
+    .card:hover img { filter: brightness(1.06) saturate(1.1); }
+    button:hover { background-color: var(--purple); color: #fff; border-color: var(--purple); box-shadow: 0 4px 14px rgba(124, 58, 237, 0.45); }
+    .nav-links a:hover { translate: 0 -2px; }
+    .search input:hover { border-color: var(--purple); }
+}
+
+/* While pressing: shrink with a gold ring */
+.card:active {
+    scale: 0.97;
+    box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.7);
+}
+button:active, .nav-links a:active {
+    scale: 0.93;
+    box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.65);
+}
+button:disabled { pointer-events: none; }
+
+/* Keyboard focus */
+.card:focus-visible, button:focus-visible, .nav-links a:focus-visible {
+    outline: 3px solid var(--purple);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card, .card img, .nav-links a, button, .search input { transition: none; }
+    .card:hover, .nav-links a:hover { translate: none; }
+    .card:active, button:active, .nav-links a:active { scale: 1; }
+}
+
+/* Purple nav links. A layer declared here, before Tailwind loads,
+   is what lets these override the gold hover classes in index.html. */
+@layer purple {
+    @media (hover: hover) {
+        .nav-links a:hover { background-color: #7c3aed !important; color: #fff !important; }
+    }
+    .nav-links a:active { background-color: #5b21b6 !important; color: #fff !important; }
+}
+
+/* Animations */
+@keyframes fade-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: none; }
+}
+.content-section h2, .card, #history-section li { animation: fade-up 0.5s ease backwards; }
+.card:nth-child(2), #history-section li:nth-child(2) { animation-delay: 0.08s; }
+.card:nth-child(3), #history-section li:nth-child(3) { animation-delay: 0.16s; }
+.card:nth-child(4), #history-section li:nth-child(4) { animation-delay: 0.24s; }
+.card:nth-child(n+5), #history-section li:nth-child(n+5) { animation-delay: 0.32s; }
+#playerModal[open] { animation: fade-up 0.3s ease; }
+
+/* Blinking cursor after the typed text */
+#typing::after { content: "|"; margin-left: 2px; color: var(--gold); animation: blink 0.8s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .content-section h2, .card, #history-section li, #playerModal[open], #typing::after { animation: none; }
+}
+
+/* Favourite star */
+.card { position: relative; }
+.star {
+    position: absolute; top: 20px; right: 20px; z-index: 1;
+    width: 36px; height: 36px; border: 0; border-radius: 50%;
+    background: #fff; color: #b8860b; font-size: 20px; line-height: 1; cursor: pointer;
+}
+
+/* Compare */
+.picker { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+.picker select, .countdown-box input {
+    padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px;
+    background: var(--surface); color: inherit; font: inherit;
+}
+.records-table tbody th { background: transparent; color: inherit; }
+.records-table td.best { font-weight: 700; background: rgba(124, 58, 237, 0.14); }
+
+/* Dream XI */
+#pitch {
+    display: flex; flex-direction: column; justify-content: space-around; gap: 24px;
+    max-width: 760px; min-height: 460px; margin: 12px 0; padding: 24px 10px;
+    border: 3px solid #fff; border-radius: 14px;
+    background: repeating-linear-gradient(#2e7d32 0 60px, #338a38 60px 120px);
+}
+.pitch-row { display: flex; justify-content: space-evenly; gap: 6px; }
+.pitch-row select {
+    min-width: 0; max-width: 160px; flex: 1; padding: 10px 4px;
+    border: 2px dashed #fff; border-radius: 10px; background: rgba(12, 28, 46, 0.75);
+    color: #fff; font-size: 0.8rem; text-align: center; cursor: pointer;
+}
+.pitch-row select.filled { border: 2px solid var(--gold); background: var(--navy); }
+.action {
+    padding: 9px 18px; border: 1px solid var(--line); border-radius: 999px;
+    background: var(--surface); color: inherit; cursor: pointer;
+}
+
+/* Countdown */
+.countdown-box {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+    max-width: 480px; padding: 20px; border-radius: 14px;
+    background: var(--surface); box-shadow: var(--shadow);
+}
+#countdown { margin: 0; font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Dark mode */
+body.dark {
+    --bg: #070f1a; --surface: #12233a; --line: #263a56; --muted: #9fb0c8;
+    color: #e8edf5; color-scheme: dark;
+}
+body.dark .badge, body.dark .total-row { background: #3a3214; color: #f2d77a; }
+body.dark .records-table tbody tr:hover { background: #1b3050; }
+body.dark .search input { color: #e8edf5; }
+body.dark .star { background: #070f1a; color: var(--gold); }
+body.dark #playerModal, body.dark #positionFilter > button:not(.active),
+body.dark #quizOptions > button, body.dark #quizNext {
+    background: var(--surface); color: #e8edf5; border-color: var(--gold);
+}
+body.dark #positionFilter > button.active { background: var(--gold); color: var(--navy); }
+body.dark #history-section strong { color: var(--gold); }
+body.dark [style*="color: #0c1c2e"] { color: var(--gold) !important; }

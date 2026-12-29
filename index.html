@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Madrid - Fan Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Tailwind CSS (no reset, so style.css keeps working) -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+        @import "tailwindcss/theme.css" layer(theme);
+        @import "tailwindcss/utilities.css" layer(utilities);
+    </style>
+</head>
+<body class="block! m-0!">
+
+    <!-- Top navigation bar -->
+    <nav class="navbar group sticky top-0 z-[1000] flex flex-wrap items-center justify-between gap-3 px-6 py-2.5 max-md:px-3.5 bg-[#0c1c2e] border-0 border-b-[3px] border-solid border-[#d4af37]">
+        <div class="logo flex! items-center gap-2.5 m-0! text-white font-bold">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJQBjgWV3I3nVWb5CFeah9n6WRniQcu9OKw5SZdoyH9w&s=10" alt="Real Madrid Logo" class="club-logo size-9! m-0! object-contain">
+            <span>Real Madrid CF</span>
+        </div>
+        <button type="button" id="menuButton" aria-label="Open menu" class="order-2 hidden max-md:block px-3 py-1.5 border-0 rounded-lg bg-[#d4af37] text-[#0c1c2e] text-xl cursor-pointer">☰</button>
+        <div class="nav-links order-3 w-full justify-center flex flex-wrap gap-1 text-sm max-md:hidden max-md:w-full max-md:flex-col max-md:group-[.open]:flex">
+            <a href="#" class="px-2.5! py-1.5! rounded-lg text-white! no-underline! hover:bg-[#d4af37]! hover:text-[#0c1c2e]! aria-[current=page]:bg-[#d4af37]! aria-[current=page]:text-[#0c1c2e]!" onclick="switchView('squad')">🏠 Squad &amp; Legends</a>
+            <a href="#" class="px-2.5! py-1.5! rounded-lg text-white! no-underline! hover:bg-[#d4af37]! hover:text-[#0c1c2e]! aria-[current=page]:bg-[#d4af37]! aria-[current=page]:text-[#0c1c2e]!" onclick="switchView('squad-2026')">🆕 2026 Squad</a>
+            <a href="#" class="px-2.5! py-1.5! rounded-lg text-white! no-underline! hover:bg-[#d4af37]! hover:text-[#0c1c2e]! aria-[current=page]:bg-[#d4af37]! aria-[current=page]:text-[#0c1c2e]!" onclick="switchView('squad-2014')">⭐ 2014 Squad</a>
+            <a href="#" class="px-2.5! py-1.5! rounded-lg text-white! no-underline! hover:bg-[#d4af37]! hover:text-[#0c1c2e]! aria-[current=page]:bg-[#d4af37]! aria-[current=page]:text-[#0c1c2e]!" onclick="switchView('trophy')">🏆 Trophy Room</a>
+            <a href="#" class="px-2.5! py-1.5! rounded-lg text-white! no-underline! hover:bg-[#d4af37]! hover:text-[#0c1c2e]! aria-[current=page]:bg-[#d4af37]! aria-[current=page]:text-[#0c1c2e]!" onclick="switchView('cr7-records')">📊 CR7 Records</a>
+            <a href="#" class="px-2.5! py-1.5! rounded-lg text-white! no-underline! hover:bg-[#d4af37]! hover:text-[#0c1c2e]! aria-[current=page]:bg-[#d4af37]! aria-[current=page]:text-[#0c1c2e]!" onclick="switchView('dashboard')">📈 Dashboard</a>
+            <a href="#" class="px-2.5! py-1.5! rounded-lg text-white! no-underline! hover:bg-[#d4af37]! hover:text-[#0c1c2e]! aria-[current=page]:bg-[#d4af37]! aria-[current=page]:text-[#0c1c2e]!" onclick="switchView('compare')">⚖️ Compare</a>
+            <a href="#" class="px-2.5! py-1.5! rounded-lg text-white! no-underline! hover:bg-[#d4af37]! hover:text-[#0c1c2e]! aria-[current=page]:bg-[#d4af37]! aria-[current=page]:text-[#0c1c2e]!" onclick="switchView('dreamxi')">⚽ Dream XI</a>
+            <a href="#" class="px-2.5! py-1.5! rounded-lg text-white! no-underline! hover:bg-[#d4af37]! hover:text-[#0c1c2e]! aria-[current=page]:bg-[#d4af37]! aria-[current=page]:text-[#0c1c2e]!" onclick="switchView('matches')">🔥 Matches</a>
+            <a href="#" class="px-2.5! py-1.5! rounded-lg text-white! no-underline! hover:bg-[#d4af37]! hover:text-[#0c1c2e]! aria-[current=page]:bg-[#d4af37]! aria-[current=page]:text-[#0c1c2e]!" onclick="switchView('history')">🕰️ History</a>
+            <a href="#" class="px-2.5! py-1.5! rounded-lg text-white! no-underline! hover:bg-[#d4af37]! hover:text-[#0c1c2e]! aria-[current=page]:bg-[#d4af37]! aria-[current=page]:text-[#0c1c2e]!" onclick="switchView('quiz')">❓ Quiz</a>
+            <a href="#" class="px-2.5! py-1.5! rounded-lg text-white! no-underline! hover:bg-[#d4af37]! hover:text-[#0c1c2e]! aria-[current=page]:bg-[#d4af37]! aria-[current=page]:text-[#0c1c2e]!" onclick="playAnthem(); return false;">🎵 Club Anthem</a>
+        </div>
+        <button type="button" id="themeButton" class="order-1 ml-auto px-3 py-1.5 border-0 rounded-lg bg-transparent text-xl cursor-pointer">🌙</button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content ml-0! w-full! box-border pb-36! max-md:px-3.5!">
+        <header>
+            <div class="search">
+                <input type="text" id="searchInput" placeholder="Search player, legend, or trophy..." onkeyup="filterPlayers()">
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px; font-weight: bold; color: #0c1c2e;">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJQBjgWV3I3nVWb5CFeah9n6WRniQcu9OKw5SZdoyH9w&s=10" alt="Real Madrid Crest" style="width: 28px; height: 28px; object-fit: contain;">
+                <span id="typing" aria-label="Hala Madrid!">Hala Madrid! 👑</span>
+            </div>
+        </header>
+
+        <div id="positionFilter" class="flex flex-wrap gap-2 my-4 *:px-4 *:py-1.5 *:border *:border-solid *:border-[#0c1c2e] *:rounded-full *:bg-white *:text-[#0c1c2e] *:cursor-pointer [&>.active]:bg-[#0c1c2e] [&>.active]:text-[#d4af37]">
+            <button type="button" class="active" data-filter="all">All</button>
+            <button type="button" data-filter="GK">GK</button>
+            <button type="button" data-filter="DEF">DEF</button>
+            <button type="button" data-filter="MID">MID</button>
+            <button type="button" data-filter="FWD">FWD</button>
+            <button type="button" data-filter="FAV">★ Favourites</button>
+        </div>
+
+        <p id="noResults" role="status" class="hidden py-6 text-center text-lg text-[#0c1c2e]">No players found.</p>
+
+        <!-- SQUAD & LEGENDS SECTION -->
+        <section id="squad-section" class="content-section">
+            <h2>First Team</h2>
+            <div id="firstTeamGrid" class="squad-grid" style="margin-bottom: 36px;"></div>
+
+            <h2>Club Legends</h2>
+            <div id="legendsGrid" class="squad-grid"></div>
+        </section>
+
+        <section id="squad-2026-section" class="content-section" style="display: none;">
+            <h2>2026/27 Squad</h2>
+            <div id="squad2026Grid" class="squad-grid"></div>
+        </section>
+
+        <!-- 2014 SQUAD SECTION (Hidden by default) -->
+        <section id="squad-2014-section" class="content-section" style="display: none;">
+            <h2>2014 Real Madrid Squad (La Décima / 2014–15 Era)</h2>
+            <p style="color: #64748b; margin-bottom: 20px;">
+                Head Coach: <strong>Carlo Ancelotti</strong> • President: <strong>Florentino Pérez</strong> • Won 2014 UEFA Champions League (4–1 vs Atlético Madrid).
+            </p>
+
+            <div id="squad2014Grid" class="squad-grid" style="margin-bottom: 28px;"></div>
+
+            <h3 style="color: #0c1c2e; margin-bottom: 12px;">Full 2014 Squad Roster (La Décima &amp; 2014–15)</h3>
+            <div style="overflow-x: auto;">
+                <table class="records-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Player</th>
+                            <th>Position</th>
+                            <th>Notes / Era</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>Iker Casillas</td><td>GK</td><td>Club Captain (2014 UCL Final XI)</td></tr>
+                        <tr><td>2</td><td>Raphaël Varane</td><td>CB</td><td>2014 UCL Final XI</td></tr>
+                        <tr><td>3</td><td>Pepe</td><td>CB</td><td>2007–2017</td></tr>
+                        <tr><td>4</td><td>Sergio Ramos</td><td>CB</td><td>Vice-Captain • 90+3' equalizer</td></tr>
+                        <tr><td>5</td><td>Fábio Coentrão</td><td>LB</td><td>2014 UCL Final XI</td></tr>
+                        <tr><td>6</td><td>Sami Khedira</td><td>DM</td><td>2014 UCL Final XI</td></tr>
+                        <tr><td>7</td><td>Cristiano Ronaldo</td><td>LW / ST</td><td>17 UCL goals in 2013–14</td></tr>
+                        <tr><td>8</td><td>Toni Kroos</td><td>CM</td><td>Signed July 2014</td></tr>
+                        <tr><td>9</td><td>Karim Benzema</td><td>ST</td><td>BBC forward line</td></tr>
+                        <tr><td>10</td><td>James Rodríguez</td><td>AM</td><td>Signed July 2014</td></tr>
+                        <tr><td>11</td><td>Gareth Bale</td><td>RW</td><td>Extra-time winner in Lisbon</td></tr>
+                        <tr><td>12</td><td>Marcelo</td><td>LB</td><td>Scored in extra time (118')</td></tr>
+                        <tr><td>13</td><td>Keylor Navas</td><td>GK</td><td>Joined Summer 2014</td></tr>
+                        <tr><td>14</td><td>Xabi Alonso</td><td>CM</td><td>Suspended for 2014 UCL Final</td></tr>
+                        <tr><td>15</td><td>Dani Carvajal</td><td>RB</td><td>2014 UCL Final XI</td></tr>
+                        <tr><td>16</td><td>Casemiro</td><td>DM</td><td>Loaned to Porto for 2014–15</td></tr>
+                        <tr><td>17</td><td>Álvaro Arbeloa</td><td>RB</td><td>Squad defender</td></tr>
+                        <tr><td>18</td><td>Nacho Fernández</td><td>CB / RB</td><td>Youth graduate</td></tr>
+                        <tr><td>19</td><td>Luka Modrić</td><td>CM</td><td>2014 UCL Final XI</td></tr>
+                        <tr><td>20</td><td>Jesé Rodríguez</td><td>LW / ST</td><td>Forward option</td></tr>
+                        <tr><td>21</td><td>Álvaro Morata</td><td>ST</td><td>Departed Summer 2014</td></tr>
+                        <tr><td>22</td><td>Ángel Di María</td><td>RW / CM</td><td>2014 UCL Final MOTM</td></tr>
+                        <tr><td>23</td><td>Isco</td><td>AM</td><td>Midfield sub in Lisbon</td></tr>
+                        <tr><td>24</td><td>Asier Illarramendi</td><td>DM</td><td>Midfield depth</td></tr>
+                        <tr><td>25</td><td>Diego López</td><td>GK</td><td>2013–14 league goalkeeper</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- TROPHY ROOM SECTION (Hidden by default) -->
+        <section id="trophy-section" class="content-section" style="display: none;">
+            <h2>Trophy Room 🏆</h2>
+            <div id="trophyGrid" class="squad-grid"></div>
+        </section>
+
+        <!-- CR7 REAL MADRID RECORDS SECTION (Hidden by default) -->
+        <section id="cr7-records-section" class="content-section" style="display: none;">
+            <h2>Cristiano Ronaldo • Real Madrid Records (2009–2018)</h2>
+
+            <!-- Key Record Cards -->
+            <div class="squad-grid" style="margin-bottom: 30px;">
+                <div class="card legend-card">
+                    <h3>451 Goals</h3>
+                    <p>All-Time Top Scorer in 438 Games (1.03/game)</p>
+                    <span class="badge">Club Record</span>
+                </div>
+                <div class="card legend-card">
+                    <h3>312 La Liga Goals</h3>
+                    <p>Most La Liga Goals in Club History</p>
+                    <span class="badge">Club Record</span>
+                </div>
+                <div class="card legend-card">
+                    <h3>105 UCL Goals</h3>
+                    <p>Most Champions League Goals for Real Madrid</p>
+                    <span class="badge">17 in 2013/14</span>
+                </div>
+                <div class="card legend-card">
+                    <h3>44 Hat-Tricks</h3>
+                    <p>34 in La Liga • 7 in UCL • 2 in Copa • 1 in CWC</p>
+                    <span class="badge">Club Record</span>
+                </div>
+                <div class="card legend-card">
+                    <h3>16 Trophies</h3>
+                    <p>4x UCL • 3x CWC • 3x UEFA Super Cup • 2x La Liga</p>
+                    <span class="badge">Legend Era</span>
+                </div>
+            </div>
+
+            <!-- Goals by Competition Table -->
+            <h3 style="color: #0c1c2e; margin: 20px 0 12px;">Goals by Competition (Official Real Madrid Totals)</h3>
+            <div style="overflow-x: auto;">
+                <table class="records-table">
+                    <thead>
+                        <tr>
+                            <th>Competition</th>
+                            <th>Appearances</th>
+                            <th>Goals</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>La Liga</td>
+                            <td>292</td>
+                            <td><strong>312</strong></td>
+                        </tr>
+                        <tr>
+                            <td>UEFA Champions League</td>
+                            <td>101</td>
+                            <td><strong>105</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Copa del Rey</td>
+                            <td>30</td>
+                            <td><strong>22</strong></td>
+                        </tr>
+                        <tr>
+                            <td>FIFA Club World Cup</td>
+                            <td>6</td>
+                            <td><strong>6</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Spanish Super Cup</td>
+                            <td>7</td>
+                            <td><strong>4</strong></td>
+                        </tr>
+                        <tr>
+                            <td>UEFA Super Cup</td>
+                            <td>2</td>
+                            <td><strong>2</strong></td>
+                        </tr>
+                        <tr class="total-row">
+                            <td><strong>Total</strong></td>
+                            <td><strong>438</strong></td>
+                            <td><strong>451</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Individual Awards at Real Madrid -->
+            <h3 style="color: #0c1c2e; margin: 26px 0 12px;">Individual Awards at Real Madrid</h3>
+            <div class="squad-grid">
+                <div class="card">
+                    <h3>4x Ballon d'Or</h3>
+                    <p>2013, 2014, 2016, 2017</p>
+                </div>
+                <div class="card">
+                    <h3>3x European Golden Shoe</h3>
+                    <p>Most goals in Europe</p>
+                </div>
+                <div class="card">
+                    <h3>3x Pichichi Trophy</h3>
+                    <p>La Liga Top Scorer</p>
+                </div>
+                <div class="card">
+                    <h3>6x UCL Top Scorer</h3>
+                    <p>With Real Madrid</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="history-section" class="content-section" style="display: none;">
+            <h2>Club History</h2>
+            <ol class="list-none pl-5 border-0 border-l-[3px] border-solid border-[#d4af37] *:mb-4 [&_strong]:block [&_strong]:text-[#0c1c2e]">
+                <li><strong>1902</strong><span>The club is founded in Madrid.</span></li>
+                <li><strong>1956</strong><span>First European Cup.</span></li>
+                <li><strong>1956–1960</strong><span>Five European Cups in a row, led by Alfredo Di Stéfano.</span></li>
+                <li><strong>2002</strong><span>Zidane's volley wins the ninth in Glasgow.</span></li>
+                <li><strong>2014</strong><span>La Décima: 4–1 against Atlético in Lisbon.</span></li>
+                <li><strong>2016–2018</strong><span>Three Champions League titles in a row.</span></li>
+                <li><strong>2022</strong><span>The 14th, won in Paris.</span></li>
+                <li><strong>2024</strong><span>La Decimoquinta: the 15th, won in London.</span></li>
+            </ol>
+        </section>
+
+        <section id="quiz-section" class="content-section" style="display: none;">
+            <h2>Madrid Quiz</h2>
+            <div class="max-w-md">
+                <p id="quizProgress"></p>
+                <h3 id="quizQuestion"></h3>
+                <div id="quizOptions" class="*:block *:w-full *:my-2 *:p-2.5 *:border *:border-solid *:border-[#0c1c2e] *:rounded-lg *:bg-white *:text-[#0c1c2e] *:cursor-pointer *:disabled:opacity-60"></div>
+                <p id="quizFeedback" aria-live="polite"></p>
+                <button type="button" id="quizNext" class="px-4 py-2 border border-solid border-[#0c1c2e] rounded-lg bg-white text-[#0c1c2e] cursor-pointer"></button>
+            </div>
+        </section>
+
+        <section id="dashboard-section" class="content-section" style="display: none;">
+            <h2>Player Dashboard</h2>
+            <div class="picker">
+                <select id="dashPlayer" aria-label="Choose a player"></select>
+            </div>
+            <div id="dashboard"></div>
+
+            <h2>All Player Records 2014–2026</h2>
+            <p>Career totals for Real Madrid as of 20 December 2026. Source: Wikipedia.</p>
+            <div class="picker">
+                <input type="search" id="recordSearch" placeholder="Search name or country" aria-label="Search records" class="px-3 py-2 rounded-lg border border-solid border-[var(--line)] bg-[var(--surface)] text-inherit">
+                <select id="recordPosition" aria-label="Position">
+                    <option value="">All positions</option>
+                    <option value="GK">Goalkeepers</option>
+                    <option value="DF">Defenders</option>
+                    <option value="MF">Midfielders</option>
+                    <option value="FW">Forwards</option>
+                </select>
+                <select id="recordSort" aria-label="Sort by">
+                    <option value="4">Most appearances</option>
+                    <option value="5">Most goals</option>
+                    <option value="0">Name A–Z</option>
+                </select>
+                <span id="recordCount" aria-live="polite"></span>
+            </div>
+            <div style="overflow-x: auto;">
+                <table class="records-table">
+                    <thead><tr><th>Player</th><th>Pos</th><th>Country</th><th>Years</th><th>Apps</th><th>Goals</th></tr></thead>
+                    <tbody id="recordRows"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="compare-section" class="content-section" style="display: none;">
+            <h2>Compare Players</h2>
+            <div class="picker">
+                <select id="compareA" aria-label="First player"></select>
+                <span>vs</span>
+                <select id="compareB" aria-label="Second player"></select>
+            </div>
+            <div style="overflow-x: auto;">
+                <table id="compareTable" class="records-table"></table>
+            </div>
+        </section>
+
+        <section id="dreamxi-section" class="content-section" style="display: none;">
+            <h2>Dream XI</h2>
+            <p id="teamCount" aria-live="polite"></p>
+            <div id="pitch"></div>
+            <button type="button" id="clearTeam" class="action">Clear team</button>
+        </section>
+
+        <section id="matches-section" class="content-section" style="display: none;">
+            <h2>Next El Clásico</h2>
+            <div class="countdown-box">
+                <label for="matchDate">Match date and time</label>
+                <input type="datetime-local" id="matchDate">
+                <p id="countdown"></p>
+            </div>
+            <h2>Famous Finals</h2>
+            <div class="squad-grid">
+                <div class="card legend-card">
+                    <p>2002 Final • Glasgow</p>
+                    <h3>Real Madrid 2–1 Bayer Leverkusen</h3>
+                    <p>Zidane's left-foot volley won the ninth European Cup.</p>
+                </div>
+                <div class="card legend-card">
+                    <p>2014 Final • Lisbon</p>
+                    <h3>Real Madrid 4–1 Atlético Madrid (a.e.t.)</h3>
+                    <p>Ramos equalised at 90+3' and Madrid won La Décima.</p>
+                </div>
+                <div class="card legend-card">
+                    <p>2022 Final • Paris</p>
+                    <h3>Real Madrid 1–0 Liverpool</h3>
+                    <p>Vinicius Jr scored and Courtois starred in goal for number 14.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Audio Bar for Club Anthem -->
+    <div class="audio-bar left-0! w-full! box-border max-md:flex-wrap! max-md:gap-2">
+        <div style="display: flex; align-items: center; gap: 12px;">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJQBjgWV3I3nVWb5CFeah9n6WRniQcu9OKw5SZdoyH9w&s=10" alt="Real Madrid Logo" style="width: 32px; height: 32px; object-fit: contain;">
+            <div>
+                <h4>Hala Madrid y Nada Más</h4>
+                <p style="font-size: 12px; color: #d4af37;">Official Club Anthem</p>
+            </div>
+        </div>
+        <audio controls class="max-md:w-full!" src="songs/hala-madrid.mp3"></audio>
+        <div></div>
+    </div>
+
+    <!-- Player popup -->
+    <dialog id="playerModal" class="m-auto w-[min(340px,90vw)] p-5 text-center text-[#0c1c2e] bg-white rounded-2xl border-[3px] border-solid border-[#d4af37] backdrop:bg-[#0c1c2e]/75">
+        <button type="button" id="modalClose" aria-label="Close" class="float-right border-0 bg-transparent text-lg cursor-pointer">✕</button>
+        <img id="modalImg" src="" alt="" class="size-40 rounded-full object-cover">
+        <h3 id="modalName"></h3>
+        <p id="modalRole"></p>
+        <p><strong>Nationality:</strong> <span id="modalNation"></span></p>
+        <p><strong>At Real Madrid:</strong> <span id="modalYears"></span></p>
+        <p id="modalStats" class="font-bold"></p>
+        <p id="modalNote"></p>
+    </dialog>
+
+    <script src="players.js"></script>
+    <script src="records.js"></script>
+    <script>
+        // Player and trophy data live in players.js
+        const CARD_CLASS = "transition duration-200 hover:-translate-y-1 hover:shadow-xl";
+        const GROUPS = { Goalkeeper: "GK", Defender: "DEF", Midfielder: "MID", Forward: "FWD" };
+        const has = (player, tag) => player.category.includes(tag);
+        const squads = {
+            firstTeam: PLAYERS.filter(p => has(p, "first-team")),
+            legends: PLAYERS.filter(p => has(p, "legend") && !has(p, "first-team")),
+            squad2014: PLAYERS.filter(p => has(p, "2014")),
+            squad2026: PLAYERS.filter(p => has(p, "first-team"))
+        };
+
+        Object.entries(squads).forEach(([key, list]) => {
+            document.getElementById(key + "Grid").innerHTML = list.map(p => `
+                <div class="card${p.isLegend ? " legend-card" : ""} ${CARD_CLASS}" data-id="${p.id}">
+                    <img src="${p.image}" alt="${p.name}" loading="lazy" class="w-full! h-auto! aspect-square object-cover object-top">
+                    <h3>${p.name}</h3>
+                    <p>${p.position} • ${p.number}</p>
+                    ${p.badge ? `<span class="badge">${p.badge}</span>` : ""}
+                </div>`).join("");
+        });
+
+        document.getElementById("trophyGrid").innerHTML = TROPHIES.map(t => `
+            <div class="card${t.isLegend ? " legend-card" : ""}">
+                <img src="${t.image}" alt="${t.name}" class="trophy-img">
+                <h3>${t.name}</h3>
+                <p>${t.subtitle}</p>
+                <span class="badge">${t.badge}</span>
+            </div>`).join("");
+
+        const modal = document.getElementById("playerModal");
+        let activePosition = "all";
+        let saved = [];
+        try { saved = JSON.parse(localStorage.getItem("rm-favourites")) || []; } catch {}
+        const favourites = new Set(saved);
+
+        // Connect each player card to its data
+        document.querySelectorAll(".card[data-id]").forEach(card => {
+            const player = PLAYERS.find(p => p.id === card.dataset.id);
+            card.dataset.pos = GROUPS[player.position];
+            card.tabIndex = 0;
+            card.addEventListener("click", () => openPlayer(player));
+            card.addEventListener("keydown", e => {
+                if (e.key === "Enter") openPlayer(player);
+            });
+        });
+
+        function openPlayer(p) {
+            const set = (id, text) => document.getElementById(id).textContent = text;
+            document.getElementById("modalImg").src = p.image;
+            document.getElementById("modalImg").alt = p.name;
+            set("modalName", p.name);
+            set("modalRole", `${p.position} • ${p.number}`);
+            set("modalNation", p.nationality);
+            set("modalYears", p.era);
+            set("modalStats", `${p.stats.appearances} apps • ${p.stats.goals} goals` + (p.stats.trophies === "-" ? "" : ` • ${p.stats.trophies} trophies`));
+            set("modalNote", p.bio);
+            document.getElementById("modalStats").hidden = p.stats.appearances === "-";
+            modal.showModal();
+        }
+
+        document.getElementById("modalClose").addEventListener("click", () => modal.close());
+        modal.addEventListener("click", e => {
+            if (e.target === modal) modal.close(); // click outside the box
+        });
+
+        document.querySelectorAll("#positionFilter button").forEach(button => {
+            button.addEventListener("click", () => setPosition(button.dataset.filter));
+        });
+
+        function setPosition(position) {
+            activePosition = position;
+            document.querySelectorAll("#positionFilter button").forEach(b => {
+                b.classList.toggle("active", b.dataset.filter === position);
+            });
+            filterPlayers();
+        }
+
+        function switchView(view) {
+            ["squad", "squad-2026", "squad-2014", "trophy", "cr7-records", "history", "quiz", "compare", "dreamxi", "matches", "dashboard"].forEach(v => {
+                document.getElementById(v + "-section").style.display = (v === view) ? "block" : "none";
+            });
+            const isSquad = view === "squad" || view === "squad-2026" || view === "squad-2014";
+            document.getElementById("positionFilter").style.display = isSquad ? "flex" : "none";
+            document.getElementById("searchInput").value = "";
+            setPosition("all");
+            document.querySelectorAll(".nav-links a").forEach(a => {
+                if (a.getAttribute("onclick").includes(`'${view}'`)) a.setAttribute("aria-current", "page");
+                else a.removeAttribute("aria-current");
+            });
+            document.querySelector(".navbar").classList.remove("open");
+        }
+
+        function filterPlayers() {
+            const query = document.getElementById("searchInput").value.toLowerCase();
+
+            document.querySelectorAll(".card").forEach(card => {
+                const title = card.querySelector("h3").textContent.toLowerCase();
+                const matchesName = title.includes(query);
+                const matchesPosition = !card.dataset.pos ||
+                    activePosition === "all" || card.dataset.pos === activePosition ||
+                    (activePosition === "FAV" && favourites.has(card.dataset.id));
+                card.style.display = (matchesName && matchesPosition) ? "" : "none";
+            });
+
+            // Show a message when the open squad tab has no matching cards
+            const open = [...document.querySelectorAll("#squad-section, #squad-2026-section, #squad-2014-section")]
+                .find(section => section.style.display !== "none");
+            const empty = open && ![...open.querySelectorAll(".card")]
+                .some(card => card.style.display !== "none");
+            document.getElementById("noResults").classList.toggle("hidden", !empty);
+        }
+
+        function playAnthem() {
+            document.querySelector(".audio-bar audio").play();
+        }
+
+        // [question, options, index of the correct option]
+        const questions = [
+            ["In which year was Real Madrid founded?", ["1899", "1902", "1910"], 1],
+            ["Who is the club's all-time top scorer?", ["Raúl", "Karim Benzema", "Cristiano Ronaldo"], 2],
+            ["Who scored the 90+3' equaliser in the 2014 final?", ["Sergio Ramos", "Gareth Bale", "Marcelo"], 0],
+            ["Who coached the team to La Décima?", ["José Mourinho", "Carlo Ancelotti", "Zinedine Zidane"], 1],
+            ["How many Champions League titles does this page list?", ["13", "14", "15"], 2]
+        ];
+        let current = 0;
+        let score = 0;
+        const nextButton = document.getElementById("quizNext");
+
+        function showQuestion() {
+            const [question, options, answer] = questions[current];
+            document.getElementById("quizProgress").textContent = `Question ${current + 1} of ${questions.length}`;
+            document.getElementById("quizQuestion").textContent = question;
+            document.getElementById("quizFeedback").textContent = "";
+            nextButton.style.display = "none";
+            const box = document.getElementById("quizOptions");
+            box.innerHTML = "";
+            options.forEach((text, i) => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.textContent = text;
+                button.onclick = () => {
+                    if (i === answer) score++;
+                    document.getElementById("quizFeedback").textContent =
+                        i === answer ? "Correct!" : `Wrong. It's ${options[answer]}.`;
+                    box.querySelectorAll("button").forEach(b => b.disabled = true);
+                    nextButton.textContent = current < questions.length - 1 ? "Next" : "See score";
+                    nextButton.style.display = "inline-block";
+                };
+                box.appendChild(button);
+            });
+        }
+
+        nextButton.addEventListener("click", () => {
+            if (current === questions.length) {      // play again
+                current = 0;
+                score = 0;
+                showQuestion();
+                return;
+            }
+            current++;
+            if (current < questions.length) return showQuestion();
+            document.getElementById("quizProgress").textContent = "";
+            document.getElementById("quizQuestion").textContent = `You scored ${score} out of ${questions.length}`;
+            document.getElementById("quizOptions").innerHTML = "";
+            document.getElementById("quizFeedback").textContent = "";
+            nextButton.textContent = "Play again";
+        });
+        showQuestion();
+
+        document.querySelector(".nav-links a").setAttribute("aria-current", "page");
+
+        // Typing animation in the header
+        const typing = document.getElementById("typing");
+        const letters = Array.from("Hala Madrid! 👑"); // keeps the emoji in one piece
+        let length = 0;
+        let step = 1;
+
+        function type() {
+            length += step;
+            typing.textContent = letters.slice(0, length).join("");
+            let delay = step === 1 ? 120 : 60;
+            if (length === letters.length) { step = -1; delay = 2000; }
+            else if (length === 0) { step = 1; delay = 500; }
+            setTimeout(type, delay);
+        }
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) type();
+
+        // Mobile menu
+        document.getElementById("menuButton").addEventListener("click", () => {
+            document.querySelector(".navbar").classList.toggle("open");
+        });
+    </script>
+    <script src="features.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

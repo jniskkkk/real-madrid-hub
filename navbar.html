@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Madrid Navbar</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 24px;
+            background: #0c1c2e;
+            border-bottom: 3px solid #d4af37;
+        }
+
+        .navbar .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .navbar .club-logo {
+            width: 36px;
+            height: 36px;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .nav-links a {
+            padding: 9px 13px;
+            border-radius: 8px;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+        /* PURPLE HOVER EFFECT */
+        .nav-links a:hover {
+            background: #6147903c;
+            color: #f98b2463;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.4);
+        }
+
+        /* PURPLE CLICK / ACTIVE EFFECT */
+        .nav-links a:active {
+            background: #5b21b6;
+            color: #fff;
+            transform: scale(0.94);
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.4);
+        }
+
+        /* SELECTED NAVIGATION */
+        .nav-links a.active {
+            background: #7c3aed;
+            color: #fff;
+            box-shadow: 0 3px 10px rgba(124, 58, 237, 0.3);
+        }
+
+        #menuButton {
+            display: none;
+        }
+
+        #menuButton:hover {
+            background: #7c3aed;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 10px 14px;
+            }
+
+            #menuButton {
+                display: block;
+                padding: 6px 12px;
+                border: 0;
+                border-radius: 8px;
+                background: #d4af37;
+                color: #0c1c2e;
+                font-size: 20px;
+                cursor: pointer;
+                transition: 0.25s;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+            }
+
+            .navbar.open .nav-links {
+                display: flex;
+            }
+
+            .nav-links a {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .nav-links a,
+            #menuButton {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJQBjgWV3I3nVWb5CFeah9n6WRniQcu9OKw5SZdoyH9w&s=10"
+                alt="Real Madrid Logo"
+                class="club-logo"
+            >
+            <span>Real Madrid CF</span>
+        </div>
+
+        <button type="button" id="menuButton" aria-label="Open menu">
+            ☰
+        </button>
+
+        <div class="nav-links">
+            <a href="#" class="active" onclick="switchView('squad')">🏠 Squad &amp; Legends</a>
+            <a href="#" onclick="switchView('squad-2014')">⭐ 2014 Squad</a>
+            <a href="#" onclick="switchView('trophy')">🏆 Trophy Room</a>
+            <a href="#" onclick="switchView('cr7-records')">📊 CR7 Records</a>
+            <a href="#" onclick="switchView('history')">🕰️ History</a>
+            <a href="#" onclick="switchView('quiz')">❓ Quiz</a>
+            <a href="#" onclick="playAnthem(); return false;">🎵 Club Anthem</a>
+        </div>
+
+    </nav>
+
+    <script>
+        const navbar = document.querySelector(".navbar");
+        const links = document.querySelectorAll(".nav-links a");
+
+        links.forEach(link => {
+            link.addEventListener("click", function(e) {
+                e.preventDefault();
+
+                links.forEach(l => l.classList.remove("active"));
+
+                this.classList.add("active");
+
+                navbar.classList.remove("open");
+            });
+        });
+
+        document.getElementById("menuButton").addEventListener("click", () => {
+            navbar.classList.toggle("open");
+        });
+    </script>
+
+</body>
+</html>
