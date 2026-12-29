@@ -11,6 +11,48 @@
         @import "tailwindcss/theme.css" layer(theme);
         @import "tailwindcss/utilities.css" layer(utilities);
     </style>
+    <!-- Desktop and phone layout -->
+    <style>
+        html, body { max-width: 100%; overflow-x: hidden; }
+        img, audio { max-width: 100%; }
+        .squad-grid {
+            display: grid !important;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)) !important;
+            gap: 20px !important;
+        }
+        .squad-grid > .card { width: auto !important; min-width: 0; box-sizing: border-box; }
+
+        /* Desktop: keep content centred on wide screens */
+        @media (min-width: 768px) {
+            .main-content { padding-inline: max(24px, calc((100% - 1200px) / 2)) !important; }
+        }
+
+        /* Phone */
+        @media (max-width: 767.98px) {
+            .navbar.open .nav-links {
+                display: grid !important;
+                grid-template-columns: 1fr 1fr;
+                max-height: 65vh;
+                overflow-y: auto;
+            }
+            .main-content > header { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+            .main-content > header .search, #searchInput { width: 100% !important; box-sizing: border-box; }
+            input, select { font-size: 16px !important; max-width: 100%; }
+            h2 { font-size: 1.3rem; }
+            .squad-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+            .squad-grid > .card { padding: 10px !important; overflow-wrap: anywhere; }
+            .squad-grid > .card h3 { font-size: 0.95rem; }
+            .squad-grid > .card p { font-size: 0.8rem; }
+            #matches-section .squad-grid { grid-template-columns: 1fr !important; }
+            .picker { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+            .picker > * { width: 100%; box-sizing: border-box; }
+            .records-table { font-size: 0.8rem; }
+            .records-table th, .records-table td { padding: 6px !important; }
+            .audio-bar { padding: 8px 12px !important; height: auto !important; }
+            .audio-bar > div:first-child { display: none !important; }
+            .audio-bar audio { height: 36px; }
+        }
+    </style>
 </head>
 <body class="block! m-0!">
 
