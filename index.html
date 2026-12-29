@@ -53,6 +53,27 @@
             .audio-bar audio { height: 36px; }
         }
     </style>
+    <!-- Purple hover effect for player, trophy and record cards -->
+    <style>
+        .squad-grid > .card {
+            border: 2px solid transparent;
+            transition: translate .25s, box-shadow .25s, border-color .25s !important;
+        }
+        .squad-grid > .legend-card { border-color: #d4af37; }
+        .squad-grid > .card img { transition: scale .25s; }
+        .squad-grid > .card:hover,
+        .squad-grid > .card:focus-visible,
+        .squad-grid > .card:active {
+            translate: 0 -6px;
+            border-color: #8b5cf6 !important;
+            box-shadow: 0 0 0 3px rgb(139 92 246 / .35), 0 14px 30px rgb(124 58 237 / .45) !important;
+        }
+        .squad-grid > .card:hover img { scale: 1.04; }
+        @media (prefers-reduced-motion: reduce) {
+            .squad-grid > .card, .squad-grid > .card img { transition: none !important; }
+            .squad-grid > .card:hover, .squad-grid > .card:hover img { translate: none; scale: none; }
+        }
+    </style>
 </head>
 <body class="block! m-0!">
 
